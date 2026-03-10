@@ -1,0 +1,1167 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ─── Design Tokens ────────────────────────────────── */
+:root {
+  --bg-deep: #06030f;
+  --bg-base: #0d0920;
+  --bg-card: rgba(20, 12, 40, 0.85);
+  --bg-card-hover: rgba(30, 18, 55, 0.92);
+  --border: rgba(139, 92, 246, 0.2);
+  --border-hover: rgba(139, 92, 246, 0.45);
+  --purple: #8b5cf6;
+  --purple-light: #a78bfa;
+  --cyan: #06b6d4;
+  --green: #10b981;
+  --text-1: #f1eeff;
+  --text-2: #c4b5fd;
+  --text-3: #94a3b8;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --trans: 0.2s ease;
+}
+
+/* ─── Reset & Base ─────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-1);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(139, 92, 246, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(6, 182, 212, 0.10) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── App Shell ──────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: rgba(10, 5, 25, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-1);
+  transition: opacity var(--trans);
+}
+
+.logo:hover {
+  opacity: 0.8;
+}
+
+.logo-icon {
+  font-size: 1.4rem;
+}
+
+.header-caption {
+  font-size: 0.78rem;
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+}
+
+.app-main {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Error Banner ──────────────────────────────────── */
+.error-banner {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  font-size: 0.875rem;
+  color: #fca5a5;
+  margin: 16px 24px 0;
+  text-align: center;
+}
+
+/* ─── Search / Landing Page ─────────────────────────── */
+.search-page {
+  padding: 40px 24px 80px;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.hero {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  border-radius: 100px;
+  font-size: 0.78rem;
+  color: var(--purple-light);
+  background: rgba(139, 92, 246, 0.1);
+  margin-bottom: 24px;
+  letter-spacing: 0.03em;
+}
+
+.hero-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  color: var(--text-1);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--text-3);
+  line-height: 1.7;
+  max-width: 540px;
+  margin: 0 auto 36px;
+}
+
+/* ─── Search Box ──────────────────────────────────────── */
+.search-wrapper {
+  position: relative;
+  max-width: 620px;
+  margin: 0 auto 28px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(20, 10, 40, 0.9);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-lg);
+  padding: 8px 10px 8px 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: box-shadow var(--trans), border-color var(--trans);
+}
+
+.search-box:focus-within {
+  border-color: var(--purple);
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.search-icon {
+  color: var(--purple-light);
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  color: var(--text-1);
+  font-family: 'Inter', sans-serif;
+}
+
+.search-input::placeholder {
+  color: var(--text-3);
+}
+
+.search-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, var(--purple), var(--cyan));
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 10px 20px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity var(--trans);
+}
+
+.search-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Suggestions */
+.suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: rgba(18, 10, 35, 0.97);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-md);
+  list-style: none;
+  overflow: hidden;
+  z-index: 100;
+  backdrop-filter: blur(16px);
+}
+
+.suggestions li {
+  padding: 11px 18px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: var(--text-2);
+  transition: background var(--trans), color var(--trans);
+}
+
+.suggestions li:hover {
+  background: rgba(139, 92, 246, 0.15);
+  color: var(--text-1);
+}
+
+/* ─── Quick Chips ─────────────────────────────────────── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.chip {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  background: rgba(139, 92, 246, 0.08);
+  color: var(--text-2);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color var(--trans), background var(--trans), color var(--trans);
+  font-family: 'Inter', sans-serif;
+}
+
+.chip:hover {
+  border-color: var(--purple-light);
+  background: rgba(139, 92, 246, 0.18);
+  color: var(--text-1);
+}
+
+/* ─── Saved Roadmaps Section ─────────────────────────── */
+.saved-section {
+  max-width: 880px;
+  margin: 48px auto 0;
+}
+
+.saved-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 16px;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.saved-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.saved-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color var(--trans), background var(--trans), transform var(--trans), box-shadow var(--trans);
+  backdrop-filter: blur(10px);
+}
+
+.saved-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(139, 92, 246, 0.12);
+}
+
+.saved-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.saved-skill {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.saved-delete {
+  background: none;
+  border: none;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color var(--trans), background var(--trans);
+  flex-shrink: 0;
+}
+
+.saved-delete:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.saved-progress-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 100px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.saved-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+  border-radius: 100px;
+  transition: width 0.5s ease;
+}
+
+.saved-card-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-3);
+}
+
+.saved-pct {
+  color: var(--purple-light);
+  font-weight: 500;
+  margin-right: auto;
+}
+
+.saved-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.saved-arrow {
+  color: var(--purple-light);
+  margin-left: 2px;
+}
+
+/* ─── Loading Animation ────────────────────────────── */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 3, 15, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  backdrop-filter: blur(8px);
+}
+
+.loading-card {
+  text-align: center;
+  padding: 48px 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-lg);
+  max-width: 380px;
+  box-shadow: 0 0 60px rgba(139, 92, 246, 0.2);
+}
+
+.loading-icon {
+  color: var(--purple-light);
+  margin-bottom: 24px;
+  display: inline-block;
+}
+
+.loading-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.loading-skill {
+  color: var(--purple-light);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.loading-sub {
+  color: var(--text-3);
+  font-size: 0.875rem;
+  margin-bottom: 28px;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--cyan));
+  display: inline-block;
+}
+
+/* ─── Roadmap Page ──────────────────────────────────── */
+.roadmap-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.roadmap-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: rgba(10, 5, 25, 0.75);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--trans), border-color var(--trans), color var(--trans);
+  font-family: 'Inter', sans-serif;
+}
+
+.back-btn:hover {
+  background: rgba(139, 92, 246, 0.22);
+  border-color: var(--purple);
+  color: var(--text-1);
+}
+
+.roadmap-title-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.roadmap-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roadmap-desc {
+  font-size: 0.78rem;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: background var(--trans), color var(--trans), border-color var(--trans);
+  display: flex;
+  align-items: center;
+}
+
+.icon-btn:hover {
+  background: rgba(139, 92, 246, 0.2);
+  color: var(--text-1);
+  border-color: var(--purple);
+}
+
+/* ─── Legend ────────────────────────────────────────── */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 20px;
+  background: rgba(10, 5, 25, 0.5);
+  border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-3);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ─── Roadmap List Wrapper ──────────────────────────────────── */
+.roadmap-list-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 0 48px;
+}
+
+/* ─── Step List ─────────────────────────────────────────────── */
+.step-list {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ─── Step Card ─────────────────────────────────────────────── */
+.step-card {
+  background: rgba(18, 10, 40, 0.72);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.step-card:hover {
+  box-shadow: 0 6px 28px rgba(139, 92, 246, 0.15);
+  border-color: rgba(139, 92, 246, 0.42);
+}
+
+.step-card--done {
+  border-color: rgba(139, 92, 246, 0.5);
+  background: rgba(30, 15, 60, 0.8);
+}
+
+/* ─── Step Card Header ──────────────────────────────────────── */
+.step-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+
+
+/* ─── Step Header Content ───────────────────────────────────── */
+.step-header-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.step-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.level-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid;
+  text-transform: lowercase;
+}
+
+.step-label-num {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.step-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.step-desc-preview {
+  font-size: 0.85rem;
+  color: var(--text-3);
+  line-height: 1.5;
+  margin-top: 2px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+
+.step-chevron {
+  flex-shrink: 0;
+  color: #9ca3af;
+  padding-top: 4px;
+  transition: color 0.2s ease;
+}
+
+.step-card-header:hover .step-chevron {
+  color: #6b7280;
+}
+
+/* ─── Step Body (expanded) ──────────────────────────────────── */
+.step-body-inner {
+  padding: 0 20px 20px 76px;
+  border-top: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+.step-description {
+  font-size: 0.9rem;
+  color: var(--text-3);
+  line-height: 1.65;
+  padding-top: 14px;
+  margin-bottom: 18px;
+}
+
+/* ─── Resource Buttons (YouTube + Docs) ─────────────────────── */
+.resource-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.resource-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.resource-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.resource-btn--yt {
+  background: linear-gradient(135deg, #ff0000, #cc0000);
+  color: #fff;
+  box-shadow: 0 3px 14px rgba(220, 0, 0, 0.35);
+}
+
+.resource-btn--yt:hover {
+  box-shadow: 0 6px 20px rgba(220, 0, 0, 0.5);
+}
+
+.resource-btn--doc {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(139, 92, 246, 0.25));
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  color: var(--text-2);
+  box-shadow: 0 3px 14px rgba(99, 102, 241, 0.15);
+}
+
+.resource-btn--doc:hover {
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+  color: var(--text-1);
+}
+
+.resource-btn-ext {
+  opacity: 0.7;
+}
+
+/* ─── Step Section ──────────────────────────────────────────── */
+.step-section {
+  margin-bottom: 18px;
+}
+
+.step-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-2);
+  margin-bottom: 10px;
+}
+
+.section-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ─── What You'll Learn ─────────────────────────────────────── */
+.learn-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.learn-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+.learn-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 7px;
+  opacity: 0.75;
+}
+
+/* ─── Tools List ────────────────────────────────────────────── */
+.tools-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-tag {
+  padding: 5px 13px;
+  border: 1px solid;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* ─── Extra Resources links ─────────────────────────────────── */
+.extra-resources {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.extra-resource-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.05);
+  text-decoration: none;
+  color: var(--text-3);
+  font-size: 0.82rem;
+  transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.extra-resource-link:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--text-1);
+  transform: translateX(2px);
+}
+
+.extra-resource-type {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--purple-light);
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(139, 92, 246, 0.15);
+  flex-shrink: 0;
+}
+
+.extra-resource-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Step Number Circle ── dark theme override ─────────────── */
+.step-number {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(139, 92, 246, 0.3);
+  background: rgba(139, 92, 246, 0.08);
+  color: var(--text-3);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 2px;
+}
+
+.step-number:hover {
+  border-color: var(--purple);
+  color: var(--purple-light);
+  background: rgba(139, 92, 246, 0.18);
+}
+
+.step-number--done {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+}
+
+.step-number--done:hover {
+  background: #7c3aed;
+  border-color: #7c3aed;
+}
+
+
+
+/* ─── Progress Bar Component ─────────────────────────── */
+.progress-container {
+  min-width: 180px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.progress-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+.progress-fraction {
+  font-size: 0.75rem;
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.progress-pct {
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.progress-track {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+  border-radius: 100px;
+  transition: width 0.5s ease;
+}
+
+/* ─── Topic Node ─────────────────────────────────────── */
+.topic-node {
+  width: 220px;
+  border: 1.5px solid;
+  border-radius: var(--radius-md);
+  padding: 10px 12px 8px;
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  cursor: default;
+  transition: box-shadow var(--trans), border-color var(--trans), background var(--trans), transform var(--trans);
+}
+
+.topic-node:hover {
+  transform: translateY(-1px);
+}
+
+.topic-node.completed {
+  opacity: 0.92;
+}
+
+.node-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+
+.node-check {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: transform var(--trans);
+}
+
+.node-check:hover {
+  transform: scale(1.15);
+}
+
+.node-title {
+  flex: 1;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-1);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.node-expand {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-3);
+  padding: 1px;
+  flex-shrink: 0;
+  transition: color var(--trans);
+}
+
+.node-expand:hover {
+  color: var(--text-2);
+}
+
+.node-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid;
+  border-radius: 100px;
+  padding: 2px 8px;
+  display: inline-flex;
+  width: fit-content;
+}
+
+.node-time {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.65rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 0.8;
+}
+
+.node-details {
+  margin-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 8px;
+}
+
+.node-description {
+  font-size: 0.75rem;
+  color: var(--text-3);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.node-resources {
+  font-size: 0.72rem;
+}
+
+.resources-title {
+  font-weight: 600;
+  color: var(--text-2);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.node-resources ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.node-resources li {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  color: var(--text-3);
+  line-height: 1.4;
+}
+
+.node-resources li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ─── Toast ─────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 10, 40, 0.95);
+  border: 1px solid var(--border-hover);
+  border-radius: 100px;
+  padding: 10px 22px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-1);
+  backdrop-filter: blur(16px);
+  z-index: 100;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 20px rgba(139, 92, 246, 0.15);
+}
+
+/* ─── ReactFlow overrides ───────────────────────────── */
+.react-flow__controls button {
+  background: rgba(15, 8, 30, 0.9) !important;
+  border-color: rgba(139, 92, 246, 0.25) !important;
+  color: var(--text-3) !important;
+  fill: var(--text-3) !important;
+}
+
+.react-flow__controls button:hover {
+  background: rgba(139, 92, 246, 0.2) !important;
+  color: var(--text-1) !important;
+  fill: var(--text-1) !important;
+}
+
+.react-flow__node {
+  cursor: default;
+}
+
+/* ─── Responsive ─────────────────────────────────────── */
+@media (max-width: 640px) {
+  .app-header {
+    padding: 12px 16px;
+  }
+
+  .search-page {
+    padding: 28px 16px 60px;
+  }
+
+  .hero-title {
+    font-size: 1.8rem;
+  }
+
+  .roadmap-topbar {
+    padding: 10px 14px;
+  }
+
+  .roadmap-title {
+    font-size: 0.95rem;
+  }
+
+  .search-btn span {
+    display: none;
+  }
+
+  .legend {
+    gap: 10px;
+  }
+
+  .progress-container {
+    min-width: 120px;
+  }
+}
